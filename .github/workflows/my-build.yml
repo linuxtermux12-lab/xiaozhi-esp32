@@ -10,8 +10,9 @@ jobs:
           submodules: recursive
       - run: |
           . $IDF_PATH/export.sh
-          python scripts/build.py --help
-          python scripts/build.py --name bread-compact-wifi
+          python scripts/build.py --list-boards | head -n 40
+          python scripts/build.py bread-compact-wifi --name bread-compact-wifi --zip
+          ls -R releases
       - uses: actions/upload-artifact@v4
         with:
           name: firmware
